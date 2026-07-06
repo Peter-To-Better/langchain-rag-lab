@@ -4,9 +4,9 @@ LangChain 與 LLM 學習筆記系列的配套程式碼。
 **完全跑在本地 Ollama，不需要任何 API Key。**
 
 文章連結：
-- [Ep-2：進階 RAG 技術](https://peter-to-better.com/posts/langchain-與-llm-學習筆記-ep-2)
-- [Ep-3：多模態 RAG 實作](https://peter-to-better.com/posts/langchain-與-llm-學習筆記-ep-3)
-- [Ep-4：用 RAGAS 評估 RAG](https://peter-to-better.com/posts/langchain-與-llm-學習筆記-ep-4)
+- [Ep-2：進階 RAG 技術](https://shouren-blog.lanya.dev/posts/langchain-與-llm-學習筆記-ep-2)
+- [Ep-3：多模態 RAG 實作](https://shouren-blog.lanya.dev/posts/langchain-與-llm-學習筆記-ep-3)
+- [Ep-4：用 RAGAS 評估 RAG](https://shouren-blog.lanya.dev/posts/langchain-與-llm-學習筆記-ep-4)
 
 ---
 
