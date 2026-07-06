@@ -9,8 +9,8 @@ Ep-2 示範 02：父子文件檢索 (Parent Document Retriever)
     uv run python ep2_advanced_retrieval/02_parent_document_retriever.py
 """
 
-from langchain.retrievers import ParentDocumentRetriever
-from langchain.storage import InMemoryStore
+from langchain_classic.retrievers import ParentDocumentRetriever
+from langchain_core.stores import InMemoryStore
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings

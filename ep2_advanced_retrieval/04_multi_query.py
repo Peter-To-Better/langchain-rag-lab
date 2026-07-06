@@ -12,7 +12,7 @@ Ep-2 示範 04：多重查詢改寫 (Multi-Query Retriever)
 
 import logging
 
-from langchain.retrievers.multi_query import MultiQueryRetriever
+from langchain_classic.retrievers.multi_query import MultiQueryRetriever
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_ollama import ChatOllama, OllamaEmbeddings

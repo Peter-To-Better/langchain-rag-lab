@@ -6,7 +6,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     # LangChain 核心
-    "langchain>=0.3",
+    "langchain>=1.0",
+    "langchain-classic>=1.0",
     "langchain-community>=0.3",
     "langchain-experimental>=0.3",
     # 本地模型（Ollama），無需 API Key
@@ -28,7 +29,7 @@ cohere = ["langchain-cohere>=0.2"]
 # 若要跑 Ep-2 的 ColPali 架構（需 GPU）
 colpali = ["colpali-engine>=0.3"]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "ipython>=8.0",
 ]

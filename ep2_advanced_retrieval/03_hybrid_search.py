@@ -10,7 +10,7 @@ BM25（關鍵字）+ 向量（語意），用 RRF 合併排名。
     uv run python ep2_advanced_retrieval/03_hybrid_search.py
 """
 
-from langchain.retrievers import EnsembleRetriever
+from langchain_classic.retrievers import EnsembleRetriever
 from langchain_chroma import Chroma
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
