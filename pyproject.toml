@@ -1,0 +1,34 @@
+[project]
+name = "langchain-rag-lab"
+version = "0.1.0"
+description = "LangChain 與 LLM 學習筆記配套程式碼 — Advanced RAG + 多模態 + RAGAS 評估"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # LangChain 核心
+    "langchain>=0.3",
+    "langchain-community>=0.3",
+    "langchain-experimental>=0.3",
+    # 本地模型（Ollama），無需 API Key
+    "langchain-ollama>=0.2",
+    # 向量庫
+    "langchain-chroma>=0.1",
+    # PDF 處理
+    "pymupdf>=1.24",
+    # BM25 關鍵字檢索
+    "rank-bm25>=0.2",
+    # RAG 評估
+    "ragas>=0.2",
+]
+
+[project.optional-dependencies]
+# 若要跑 Ep-2 的 OpenAI / Cohere 範例，另外裝這些
+openai = ["langchain-openai>=0.2"]
+cohere = ["langchain-cohere>=0.2"]
+# 若要跑 Ep-2 的 ColPali 架構（需 GPU）
+colpali = ["colpali-engine>=0.3"]
+
+[tool.uv]
+dev-dependencies = [
+    "ipython>=8.0",
+]

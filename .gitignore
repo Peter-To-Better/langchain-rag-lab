@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+dist/
+build/
+*.egg-info/
+
+# uv
+.uv/
+
+# 向量庫（本地索引，體積大）
+chroma_db/
+
+# 圖片暫存（PDF 抽取出來的）
+images/
+
+# PDF 檔（可能含敏感內容）
+*.pdf
+
+# 環境變數
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store
