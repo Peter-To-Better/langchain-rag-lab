@@ -1,6 +1,8 @@
 """
-Ep-2 示範 01：語意分割 (Semantic Chunking)
+Ep-2 示範 01：語意分割 (Semantic Chunking) vs 固定字數切割
 對應文章：https://peter-to-better.com/posts/langchain-與-llm-學習筆記-ep-2
+
+示範語料：勞動基準法全文（見 _labor_law.py）
 
 預備：
     ollama pull nomic-embed-text
@@ -9,45 +11,39 @@ Ep-2 示範 01：語意分割 (Semantic Chunking)
 
 from langchain_experimental.text_splitter import SemanticChunker
 from langchain_ollama import OllamaEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# 語意分割對語意差異明顯的內容效果最好。
-# 這裡用三個明顯不同主題的段落來示範：技術架構、自然地理、廚飲文化。
-SAMPLE_TEXT = """
-LangChain is a framework for developing applications powered by large language models.
-It provides a standard interface for interacting with different LLMs, embeddings, and vector stores.
-The core abstraction is the "chain" — a sequence of calls to models, tools, or transformations.
-LCEL (LangChain Expression Language) uses the pipe operator to compose components into pipelines.
-This modular design makes it easy to swap out individual components without rewriting the whole system.
-Retrieval-Augmented Generation (RAG) is one of the most common patterns built with LangChain.
-In RAG, a retriever fetches relevant documents from a knowledge base before the LLM generates a response.
-
-The Amazon rainforest covers more than 5.5 million square kilometers across South America.
-It is home to an estimated 10% of all species on Earth, including over 40,000 plant species.
-The Amazon River discharges more freshwater into the ocean than any other river in the world.
-Climate change and deforestation are threatening this ecosystem at an unprecedented rate.
-Scientists estimate that 17% of the rainforest has already been lost in the past 50 years.
-Indigenous communities have lived sustainably in the Amazon for thousands of years.
-
-Ramen is a Japanese noodle dish that originated from Chinese wheat noodles imported in the 19th century.
-Each region of Japan has developed its own distinct style — Sapporo is known for miso ramen, while Hakata is famous for tonkotsu.
-The broth is typically simmered for many hours to develop a deep, complex flavor.
-Toppings commonly include chashu pork, soft-boiled eggs, nori, and bamboo shoots.
-The dish gained international popularity in the latter half of the 20th century.
-"""
+from _labor_law import LABOR_LAW_TEXT
 
 embeddings = OllamaEmbeddings(model="nomic-embed-text")
 
-splitter = SemanticChunker(
+# 固定字數切割（Ep-1 步驟 2 的陽春版本，當對照組）
+# chunk_size 抓在法條平均長度附近，這樣才是公平對照——
+# 硬要塞到 500 字會把好幾條法條合併成一塊，失去比較意義。
+fixed_splitter = RecursiveCharacterTextSplitter(chunk_size=250, chunk_overlap=30)
+fixed_chunks = fixed_splitter.split_text(LABOR_LAW_TEXT)
+
+# 語意分割：中文一定要傳 sentence_split_regex，否則預設用英文標點（. ? !）
+# 斷句，中文完全找不到句子邊界，整份會被當成一句 → 只切出 1 塊。
+semantic_splitter = SemanticChunker(
     embeddings,
     breakpoint_threshold_type="percentile",
-    breakpoint_threshold_amount=70,  # 取語意距離前 30% 的跳躍點切割
+    breakpoint_threshold_amount=85,  # 取語意距離前 15% 的跳躍點切割
+    sentence_split_regex=r"(?<=[。！？；\n])",  # 中文標點斷句
 )
+semantic_docs = semantic_splitter.create_documents([LABOR_LAW_TEXT])
+semantic_chunks = [d.page_content for d in semantic_docs if d.page_content.strip()]
 
-docs = [d for d in splitter.create_documents([SAMPLE_TEXT]) if d.page_content.strip()]
+print(f"原始文字長度：{len(LABOR_LAW_TEXT)} 字\n")
+print(f"固定字數切割：{len(fixed_chunks)} 塊（chunk_size=250, overlap=30）")
+print(f"語意分割　　：{len(semantic_chunks)} 塊（percentile 85）\n")
 
-print(f"原始文字長度：{len(SAMPLE_TEXT)} 字")
-print(f"語意分割結果：{len(docs)} 個 chunk\n")
-for i, doc in enumerate(docs):
-    print(f"--- Chunk {i + 1} ---")
-    print(doc.page_content.strip())
-    print()
+print("--- 語意分割前 3 塊（看切點是否落在「第 X 條」邊界）---")
+for i, chunk in enumerate(semantic_chunks[:3]):
+    preview = chunk.strip().replace("\n", " ")[:80]
+    print(f"[{i + 1}] {preview}...")
+
+print("\n--- 固定字數切割前 3 塊（對照）---")
+for i, chunk in enumerate(fixed_chunks[:3]):
+    preview = chunk.strip().replace("\n", " ")[:80]
+    print(f"[{i + 1}] {preview}...")

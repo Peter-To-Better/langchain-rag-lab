@@ -12,6 +12,7 @@ build/
 
 # 向量庫（本地索引，體積大）
 chroma_db/
+chroma_db_*/
 
 # 圖片暫存（PDF 抽取出來的）
 images/

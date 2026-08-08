@@ -30,7 +30,19 @@ Ep-4：用 RAGAS 評估 RAG 系統品質
 
 import argparse
 import json
+import sys
+import types
 from pathlib import Path
+
+# ragas 目前所有版本都會在 import 時無條件載入
+# langchain_community.chat_models.vertexai，但這個子模組在
+# langchain-community >= 0.4 已經被移除（搬去 langchain-google-vertexai）。
+# 我們全程用 Ollama、用不到 VertexAI，直接塞一個空模組讓 import 過關，
+# 不用為了這行沒用到的 import 把 langchain-community 釘死在舊版。
+if "langchain_community.chat_models.vertexai" not in sys.modules:
+    _vertexai_stub = types.ModuleType("langchain_community.chat_models.vertexai")
+    _vertexai_stub.ChatVertexAI = type("ChatVertexAI", (), {})
+    sys.modules["langchain_community.chat_models.vertexai"] = _vertexai_stub
 
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 from ragas import EvaluationDataset, evaluate
@@ -118,11 +130,17 @@ def main():
     print("開始評估（本地 Ollama 跑評估較慢，請耐心等候）...")
     result = run_evaluation(dataset_items)
 
-    print("\n=== 評估結果 ===")
+    # result.scores 是「每一筆樣本」的分數（list[dict]），
+    # 新版 ragas 不再提供聚合過的 dict-like 介面，取平均自己算。
     scores = {}
-    for metric, score in result.items():
+    for per_sample in result.scores:
+        for metric, value in per_sample.items():
+            scores.setdefault(metric, []).append(value)
+    scores = {metric: sum(values) / len(values) for metric, values in scores.items()}
+
+    print("\n=== 評估結果（各指標平均）===")
+    for metric, score in scores.items():
         print(f"  {metric:25s}: {score:.3f}")
-        scores[metric] = score
 
     print_diagnosis(scores)
 
