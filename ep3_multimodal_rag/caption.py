@@ -2,7 +2,7 @@
 用 Ollama 視覺模型把圖片轉成文字描述（用於 RAG 索引）。
 
 依賴：
-    ollama pull llama3.2-vision
+    ollama pull qwen2.5vl:7b
 """
 
 import base64
@@ -25,7 +25,7 @@ def caption_image(image_path: str, vision: ChatOllama) -> str:
 
     Args:
         image_path: PNG / JPEG 路徑
-        vision:     ChatOllama(model="llama3.2-vision")
+        vision:     ChatOllama(model="qwen2.5vl:7b")
 
     Returns:
         描述文字（越詳細越好，供 RAG 嵌入用）
@@ -47,6 +47,6 @@ if __name__ == "__main__":
         print("用法：uv run python ep3_multimodal_rag/caption.py <image_path>")
         sys.exit(1)
 
-    vision = ChatOllama(model="llama3.2-vision", temperature=0)
+    vision = ChatOllama(model="qwen2.5vl:7b", temperature=0)
     result = caption_image(sys.argv[1], vision)
     print(result)

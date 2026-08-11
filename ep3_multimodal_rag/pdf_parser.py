@@ -38,3 +38,13 @@ def extract_pdf(pdf_path: str, image_dir: str = "images") -> tuple[list[dict], l
 
     print(f"✓ 抽取完成：{len(texts)} 頁文字、{len(image_paths)} 張圖片")
     return texts, image_paths
+
+
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) < 2:
+        print("用法：uv run python ep3_multimodal_rag/pdf_parser.py <pdf_path>")
+        sys.exit(1)
+
+    extract_pdf(sys.argv[1])

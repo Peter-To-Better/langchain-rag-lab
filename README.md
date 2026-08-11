@@ -26,7 +26,7 @@ uv sync
 ### 2. 下載 Ollama 模型
 
 ```bash
-ollama pull llama3.2-vision   # 圖片轉述（Ep-3）
+ollama pull qwen2.5vl:7b      # 圖片轉述（Ep-3）
 ollama pull llama3.1          # 文字生成
 ollama pull nomic-embed-text  # 嵌入向量
 ```
@@ -132,7 +132,7 @@ uv run python ep3_multimodal_rag/pipeline.py \
   --rebuild
 ```
 
-> **注意**：第一次跑 `llama3.2-vision` 處理圖片較慢（約 10–30 秒/張），後續問答速度正常。
+> **注意**：第一次跑 `qwen2.5vl:7b` 處理圖片較慢（約 10–30 秒/張），後續問答速度正常。
 > 圖片多時建議把索引建好後保留，下次直接載入就好。
 
 ### Ep-4：評估 RAG 品質
@@ -194,11 +194,14 @@ uv add colpali-engine
 
 ## 常見問題
 
-**Q：`llama3.2-vision` 跑很慢？**
-A：11B 模型第一次載入要時間。圖片多時，建議用 `build_index.py` 一次建完並保留 `chroma_db/`，之後直接用 `query.py` 問答就快了。
+**Q：`qwen2.5vl:7b` 跑很慢？**
+A：模型第一次載入要時間。圖片多時，建議用 `build_index.py` 一次建完並保留 `chroma_db/`，之後直接用 `query.py` 問答就快了。
 
 **Q：記憶體不夠？**
-A：可以先試 `llama3.2-vision:7b`（體積較小），或減少 PDF 頁數測試。
+A：可以先試 `qwen2.5vl:3b`（體積較小），或減少 PDF 頁數測試。
+
+**Q：為什麼不用 `llama3.2-vision`？**
+A：Ollama 新版引擎（v0.30.0+）已不支援它用的 `mllama` 架構，目前會直接載入失敗（[ollama/ollama#16547](https://github.com/ollama/ollama/issues/16547)），這系列改用 `qwen2.5vl:7b`。
 
 **Q：Chroma 索引在哪？**
 A：`./chroma_db/`（Ep-3）或 `./chroma_db_ep1/`（Ep-1），已在 `.gitignore` 中排除。換 PDF 時記得用 `--rebuild` 重建。

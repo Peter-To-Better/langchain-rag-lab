@@ -15,7 +15,7 @@ Ep-3 多模態 RAG 完整管線
     uv run python ep3_multimodal_rag/pipeline.py --pdf report.pdf --question "..." --rebuild
 
 預備：
-    ollama pull llama3.2-vision   # 圖片轉述
+    ollama pull qwen2.5vl:7b      # 圖片轉述
     ollama pull llama3.1          # 文字生成
     ollama pull nomic-embed-text  # 嵌入
 """

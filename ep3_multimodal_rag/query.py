@@ -17,8 +17,8 @@ LLM_MODEL = "llama3.1"
 EMBED_MODEL = "nomic-embed-text"
 
 PROMPT_TEMPLATE = (
-    "你是一個文件問答助理，只能根據以下參考資料回答問題。"
-    "如果資料中找不到答案，請明確說「根據目前的文件，我找不到相關資訊」。\n\n"
+    "你是一個文件問答助理，只能根據以下參考資料回答問題，"
+    "不確定就直接說不知道，不要補充資料以外的內容。\n\n"
     "參考資料：\n{context}\n\n"
     "問題：{question}"
 )
@@ -53,12 +53,13 @@ if __name__ == "__main__":
     import sys
 
     if len(sys.argv) < 2:
-        print("用法：uv run python ep3_multimodal_rag/query.py \"你的問題\"")
+        print("用法：uv run python ep3_multimodal_rag/query.py \"你的問題\" [top_k]")
         sys.exit(1)
 
     question = sys.argv[1]
+    top_k = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     vectorstore = load_vectorstore()
 
     print(f"問題：{question}\n")
-    answer = query_rag(question, vectorstore)
+    answer = query_rag(question, vectorstore, top_k=top_k)
     print(f"回答：\n{answer}")
