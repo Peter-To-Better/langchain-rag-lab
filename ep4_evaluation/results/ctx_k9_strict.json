@@ -1,0 +1,107 @@
+{
+  "config": "ctx_k9_strict",
+  "aggregate": {
+    "context_precision": 0.47671874997488006,
+    "context_recall": 0.8452380952380951,
+    "faithfulness": 0.41964285714285715,
+    "answer_relevancy": 0.43025196625625034
+  },
+  "per_sample": [
+    {
+      "id": "q1_rate_top_county",
+      "source": "text",
+      "question": "113年麻疹確定病例發生率最高的縣市是哪裡？",
+      "response": "根據目前的文件，我找不到相關資訊。",
+      "scores": {
+        "context_precision": 0.17361111110243055,
+        "context_recall": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "q2_peak_year",
+      "source": "image",
+      "question": "104年至113年之間，哪一年的麻疹確定病例數最多？有多少例？",
+      "response": "根據目前的文件，我找不到相關資訊。",
+      "scores": {
+        "context_precision": 0.499999999975,
+        "context_recall": 0.6666666666666666,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "q3_gender",
+      "source": "text",
+      "question": "113年麻疹確定病例的男女性別分布為何？",
+      "response": "根據目前的文件，我們可以看到第 0 頁和第 2 頁有相關資訊。根據這些資料，113 年麻疹確定病例的男女性別分布如下：\n\n男性：20 例（62.5%）\n女性：12 例（37.5%）\n\n因此，男女比例為1.7:1.0。",
+      "scores": {
+        "context_precision": 0.5548611110972395,
+        "context_recall": 1.0,
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.6360913936058648
+      }
+    },
+    {
+      "id": "q4_age_group",
+      "source": "text",
+      "question": "113年麻疹確定病例以哪個年齡層最多？",
+      "response": "根據目前的文件，我們可以看到第 0 頁有關麻疹疫情描述的部分，提到：\n\n「年齡層以25-39 歲（68.8%）為最多，」",
+      "scores": {
+        "context_precision": 0.1249999999875,
+        "context_recall": null,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.4677681348666043
+      }
+    },
+    {
+      "id": "q5_peak_month",
+      "source": "both",
+      "question": "113年麻疹確定病例哪個月份最多？",
+      "response": "根據目前的文件，我們可以看到第 0 頁有關 113 年麻疹確定病例的資料，其中提到：\n\n(三) 月份別 \n以12 月18 例為多，其次依序為2 月7 例，3 月3 例，11 月2 例，4 月及9 月各為1 例。\n\n因此，我們可以得出結論：113 年麻疹確定病例最多的月份是 12 月。",
+      "scores": {
+        "context_precision": 0.2916666666520833,
+        "context_recall": 1.0,
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.6458702992413696
+      }
+    },
+    {
+      "id": "q6_imported_countries",
+      "source": "text",
+      "question": "113年麻疹境外移入病例的感染國家以哪些國家為主？",
+      "response": "根據目前的文件，我們可以看到，113 年國內發生3 起感染麻疹群聚事件，其中提到其中一個群聚事件是由於越南境外移入個案致國內感染群聚。另外，根據圖二 104 年至113 年麻疹確定病例趨勢圖和第 2 頁的描述，我們可以看到，境外移入病例感染國家以東南亞國家為主。",
+      "scores": {
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.47419486542525685
+      }
+    },
+    {
+      "id": "q7_clusters",
+      "source": "text",
+      "question": "113年國內發生幾起麻疹群聚事件？合計多少人受感染？",
+      "response": "根據資料，113 年國內發生 3 起麻疹感染群聚事件。其中，指標個案感染人數分別為 5 人、2 人和 20 人（含 1 例航空器接觸者），合計 27 人。",
+      "scores": {
+        "context_precision": 0.5902777777630207,
+        "context_recall": 0.25,
+        "faithfulness": 0.3333333333333333,
+        "answer_relevancy": 0.6630845929180137
+      }
+    },
+    {
+      "id": "q8_total_vs_last_year",
+      "source": "both",
+      "question": "113年麻疹確定病例總共幾例？跟112年相比如何？",
+      "response": "根據資料，113 年麻疹確定病例總共 32 例。與 112 年的 2 例比較，113 年的確定病例數明顯增加了。",
+      "scores": {
+        "context_precision": 0.5783333333217666,
+        "context_recall": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.5550064439928933
+      }
+    }
+  ]
+}

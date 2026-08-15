@@ -16,6 +16,10 @@ chroma_db_*/
 
 # 圖片暫存（PDF 抽取出來的）
 images/
+eval_images/
+
+# Ep-4 的索引變體（可由 collect.py 重建，體積大）
+ep4_evaluation/indexes/
 
 # PDF 檔（可能含敏感內容）
 *.pdf

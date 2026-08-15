@@ -1,0 +1,77 @@
+{
+  "_說明": [
+    "人工判定：每個設定的每一題，回答有沒有答對。",
+    "判定標準是『有沒有講出 testset.py 裡 reference 的關鍵事實』，",
+    "措辭不同、少講幾個次要數字不扣分，講錯數字或答不出來就算錯。",
+    "問題問了兩件事（例如『幾起？合計幾人？』）卻只答一件，算錯。",
+    "",
+    "邊界案例要一致：q8 問『跟112年相比如何』，只要講出113年32例",
+    "且說了增加，就算對——有沒有補上『112年2例』這個次要數字不影響。",
+    "",
+    "這份檔案的用途是拿來跟 RAGAS 分數對照——先有人工基準，",
+    "才知道『指標本身準不準』。report.py --correlate 會用到它。",
+    "",
+    "1 = 答對，0 = 答錯"
+  ],
+
+  "text_k4": {
+    "q1_rate_top_county": 0,
+    "q2_peak_year": 0,
+    "q3_gender": 1,
+    "q4_age_group": 1,
+    "q5_peak_month": 0,
+    "q6_imported_countries": 0,
+    "q7_clusters": 1,
+    "q8_total_vs_last_year": 1
+  },
+  "text_k9": {
+    "q1_rate_top_county": 1,
+    "q2_peak_year": 0,
+    "q3_gender": 1,
+    "q4_age_group": 1,
+    "q5_peak_month": 1,
+    "q6_imported_countries": 0,
+    "q7_clusters": 0,
+    "q8_total_vs_last_year": 1
+  },
+  "caption_k4": {
+    "q1_rate_top_county": 0,
+    "q2_peak_year": 1,
+    "q3_gender": 1,
+    "q4_age_group": 1,
+    "q5_peak_month": 0,
+    "q6_imported_countries": 0,
+    "q7_clusters": 1,
+    "q8_total_vs_last_year": 1
+  },
+  "ctx_k4": {
+    "q1_rate_top_county": 0,
+    "q2_peak_year": 1,
+    "q3_gender": 1,
+    "q4_age_group": 1,
+    "q5_peak_month": 0,
+    "q6_imported_countries": 0,
+    "q7_clusters": 1,
+    "q8_total_vs_last_year": 1
+  },
+  "ctx_k9": {
+    "q1_rate_top_county": 1,
+    "q2_peak_year": 1,
+    "q3_gender": 1,
+    "q4_age_group": 1,
+    "q5_peak_month": 1,
+    "q6_imported_countries": 0,
+    "q7_clusters": 1,
+    "q8_total_vs_last_year": 1
+  },
+  "ctx_k9_strict": {
+    "q1_rate_top_county": 0,
+    "q2_peak_year": 0,
+    "q3_gender": 1,
+    "q4_age_group": 1,
+    "q5_peak_month": 1,
+    "q6_imported_countries": 0,
+    "q7_clusters": 1,
+    "q8_total_vs_last_year": 1
+  }
+}
