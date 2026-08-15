@@ -1,0 +1,26 @@
+{
+  "total_cases": 9738,
+  "incidence_ranking": [
+    {
+      "county": "弰市",
+      "rate": 63.54,
+      "rank": 1
+    },
+    {
+      "county": "钷国市",
+      "rate": 54.9,
+      "rank": 2
+    },
+    {
+      "county": "新市",
+      "rate": 52.52,
+      "rank": 3
+    }
+  ],
+  "imported_sources": [],
+  "top_age_group": null,
+  "male_cases": 7669,
+  "female_cases": 2069,
+  "disease": "梅毒",
+  "year": 113
+}

@@ -1,0 +1,83 @@
+{
+  "total_cases": 521,
+  "incidence_ranking": [],
+  "imported_sources": [
+    {
+      "country": "印尼",
+      "cases": 96
+    },
+    {
+      "country": "菲律賓",
+      "cases": 40
+    },
+    {
+      "country": "泰國",
+      "cases": 34
+    },
+    {
+      "country": "馬來西亞",
+      "cases": 28
+    },
+    {
+      "country": "越南",
+      "cases": 23
+    },
+    {
+      "country": "馬爾地夫",
+      "cases": 15
+    },
+    {
+      "country": "新加坡",
+      "cases": 10
+    },
+    {
+      "country": "印度",
+      "cases": 6
+    },
+    {
+      "country": "阿聯",
+      "cases": 3
+    },
+    {
+      "country": "中國",
+      "cases": 2
+    },
+    {
+      "country": "尼泊爾",
+      "cases": 2
+    },
+    {
+      "country": "斯里蘭卡",
+      "cases": 1
+    },
+    {
+      "country": "瓜地馬拉",
+      "cases": 1
+    },
+    {
+      "country": "墨西哥",
+      "cases": 1
+    },
+    {
+      "country": "巴西",
+      "cases": 1
+    },
+    {
+      "country": "日本",
+      "cases": 1
+    },
+    {
+      "country": "索馬利亞",
+      "cases": 1
+    },
+    {
+      "country": "柬埔寨",
+      "cases": 1
+    }
+  ],
+  "top_age_group": null,
+  "male_cases": 136,
+  "female_cases": 119,
+  "disease": "登革熱",
+  "year": 113
+}
