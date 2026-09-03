@@ -69,7 +69,7 @@
     "id": "m4",
     "hop": "多跳",
     "q": "有哪些縣市同時是三種以上疾病的發生率前三名？",
-    "gold": "臺東縣 7、新北市 6、花蓮縣 4、屏東縣 4、彰化縣 3、臺北市 3",
+    "gold": "臺東縣 7、新北市 6、花蓮縣 4、屏東縣 4、基隆市 3、高雄市 3、臺南市 3、彰化縣 3、臺北市 3，共 9 個縣市",
     "vector": "根據提供的資料，以下幾個縣市同時是三種以上疾病的發生率前三名： * 基隆市：梅毒、登革熱和腸病毒 * 臺東縣：梅毒、登革熱和腸病毒 * 花蓮縣：梅毒、登革熱和腸病毒",
     "graph": "根據查詢結果，我們可以看到以下幾個縣市同時是三種以上疾病的發生率前三名：\n\n1. 臺東縣（7）\n2. 新北市（6）\n3. 花蓮縣、屏東縣（分別為4）",
     "cypher": "MATCH (d:Disease)-[i:INCIDENCE]->(c:County) WHERE i.rank <= 3 WITH c.name AS county, count(DISTINCT d) AS diseaseCount WHERE diseaseCount > 3 RETURN county, diseaseCount ORDER BY diseaseCount DESC LIMIT 10",
