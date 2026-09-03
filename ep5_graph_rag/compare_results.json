@@ -1,0 +1,79 @@
+[
+  {
+    "id": "s1",
+    "hop": "單跳",
+    "q": "113年麻疹確定病例發生率最高的縣市是哪裡？",
+    "gold": "彰化縣（每十萬人口 1.05）",
+    "vector": "根據資料，113 年麻疹確定病例發生率最高的縣市是彰化縣和臺北市，分別為 0.08 和 0.07。",
+    "graph": "答案：彰化縣",
+    "cypher": "MATCH (d:Disease {name:'麻疹'})-[i:INCIDENCE]->(c:County) WHERE i.year = 113 RETURN c.name AS county ORDER BY i.rate DESC LIMIT 1",
+    "graph_rows": 1,
+    "graph_error": null
+  },
+  {
+    "id": "s2",
+    "hop": "單跳",
+    "q": "結核病發生率最高的縣市是哪裡？",
+    "gold": "屏東縣（每十萬人口 46.84）",
+    "vector": "根據提供的資料，沒有提到任何關於結核病的資訊。",
+    "graph": "屏東縣。",
+    "cypher": "MATCH (d:Disease {name:'結核病'})-[i:INCIDENCE]->(c:County) WHERE i.year = 113 RETURN c.name AS county, i.rate AS rate ORDER BY i.rate DESC LIMIT 1",
+    "graph_rows": 1,
+    "graph_error": null
+  },
+  {
+    "id": "s3",
+    "hop": "單跳",
+    "q": "登革熱境外移入病例最多的感染國家是哪一國？",
+    "gold": "印尼（96 例）",
+    "vector": "根據表十五，印尼是登革熱境外移入病例最多的感染國家。",
+    "graph": "印尼",
+    "cypher": "MATCH (d:Disease {name:'登革熱'})-[r:IMPORTED_FROM]->(x:Country) RETURN x.name AS country, r.cases AS cases ORDER BY r.cases DESC LIMIT 1",
+    "graph_rows": 1,
+    "graph_error": null
+  },
+  {
+    "id": "m1",
+    "hop": "多跳",
+    "q": "臺東縣在哪些疾病的發生率排名第一？",
+    "gold": "梅毒 63.54、流感 22.29、人類免疫缺乏病毒感染 6.16、侵襲性肺炎鏈球菌感染症 2.37，共 4 種",
+    "vector": "根據提供的資料，臺東縣在以下幾種疾病的發生率排名第一： 1. 結核病死亡率（每十萬人口死亡率3.66） 2. 新冠併發重症確定病例發生率（每十萬人口確定病例發生率2.37） 3. 疫苗接種缺陷性麻疹確定病例發生率（每十萬人口確定病例發生率63.54）",
+    "graph": "根據查詢結果，臺東縣在梅毒的發生率排名第一。",
+    "cypher": "MATCH (d:Disease)-[i:INCIDENCE]->(c:County {name:'臺東縣'}) WHERE i.rank = 1 RETURN d.name AS disease, i.rate AS rate",
+    "graph_rows": 4,
+    "graph_error": null
+  },
+  {
+    "id": "m2",
+    "hop": "多跳",
+    "q": "哪些傳染病的發生率冠軍縣市是高雄市？",
+    "gold": "登革熱 6.40 與類鼻疽 3.25，共 2 種",
+    "vector": "根據提供的資料，以下幾種傳染病的發生率冠軍縣市都是高雄市： 1. 退伍軍人病 2. 瘧疾（惡性瘧、間日瘧及三日瘧） 3. 新冠併發重症",
+    "graph": "根據查詢結果，高雄市是以下兩種傳染病的發生率冠軍縣市：\n\n1. 類鼻疽\n2. 登革熱",
+    "cypher": "MATCH (d:Disease)-[i:INCIDENCE]->(c:County {name:'高雄市'}) WHERE i.rank = 1 RETURN d.name AS disease",
+    "graph_rows": 2,
+    "graph_error": null
+  },
+  {
+    "id": "m3",
+    "hop": "多跳",
+    "q": "哪個縣市進入最多疾病的發生率前三名？",
+    "gold": "臺東縣，共 7 種疾病",
+    "vector": "根據提供的資料，沒有明確提到哪個縣市進入了最多疾病的發生率前三名。然而，我們可以看到一些相關的數據和圖表： * 結核病年齡別發生率（圖三十一） * 結核病發生年齡分布（圖三十二） * 結核病確定病例發生率地理分布（圖三十三、圖三十四） * 梅毒確定病例趨勢圖（圖七十四、圖七十五） * 登革熱確定病例發生率地理分布（圖四） * 腸病毒多數型別無疫苗可預防，防治重點仍以公共衛生介入為主。 * 侵襲性肺炎鏈球菌感染症確定病例發生率地理分布圖（圖四十二） 如果您需要進一步的資訊或分析，我可以幫助您進行相關的研究。",
+    "graph": "進入最多疾病的發生率前三名的是臺東縣、屏東縣和花蓮縣。",
+    "cypher": "MATCH (d:Disease)-[i:INCIDENCE]->(c:County) WHERE i.rank <= 3 WITH c.name AS county, count(DISTINCT d) AS n RETURN county, n ORDER BY n DESC LIMIT 5",
+    "graph_rows": 5,
+    "graph_error": null
+  },
+  {
+    "id": "m4",
+    "hop": "多跳",
+    "q": "有哪些縣市同時是三種以上疾病的發生率前三名？",
+    "gold": "臺東縣 7、新北市 6、花蓮縣 4、屏東縣 4、彰化縣 3、臺北市 3",
+    "vector": "根據提供的資料，以下幾個縣市同時是三種以上疾病的發生率前三名： * 基隆市：梅毒、登革熱和腸病毒 * 臺東縣：梅毒、登革熱和腸病毒 * 花蓮縣：梅毒、登革熱和腸病毒",
+    "graph": "根據查詢結果，我們可以看到以下幾個縣市同時是三種以上疾病的發生率前三名：\n\n1. 臺東縣（7）\n2. 新北市（6）\n3. 花蓮縣、屏東縣（分別為4）",
+    "cypher": "MATCH (d:Disease)-[i:INCIDENCE]->(c:County) WHERE i.rank <= 3 WITH c.name AS county, count(DISTINCT d) AS diseaseCount WHERE diseaseCount > 3 RETURN county, diseaseCount ORDER BY diseaseCount DESC LIMIT 10",
+    "graph_rows": 4,
+    "graph_error": null
+  }
+]

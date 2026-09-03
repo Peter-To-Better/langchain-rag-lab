@@ -33,5 +33,6 @@ ep4_evaluation/indexes/
 .idea/
 *.DS_Store
 
-# Ep-5 spike 的向量索引（可重建）
+# Ep-5/6 的向量索引（可重建）
 ep5_graph_rag/spike_chroma/
+ep5_graph_rag/compare_chroma/
